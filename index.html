@@ -6,239 +6,321 @@
 <title>Agro Meyer Pet Shop — E-commerce | Porto Alegre</title>
 <meta name="description" content="E-commerce demonstração da Agro Meyer Pet Shop, Partenon, Porto Alegre. Rações, petiscos e medicamentos para cães e gatos. Peça pelo WhatsApp (51) 99693-4147.">
 <style>
-  /* ========== CSS — FOLHA DE ESTILO ÚNICA (dentro do <style>) ========== */
+  /* ========== CSS — FOLHA DE ESTILO ÚNICA (estilo Cobasi) ========== */
   *{margin:0;padding:0;box-sizing:border-box}
   :root{
-    --verde:#14532d; --verde2:#166534; --creme:#fbfaf3; --ambar:#f59e0b;
-    --texto:#292524; --cinza:#78716c; --borda:#e7e5e4; --branco:#fff;
-    --whats:#25d366; --raio:18px;
+    --teal:#0093a0; --teal-dark:#00707c; --laranja:#f26a21; --laranja-dark:#d9550f;
+    --verde:#0093a0; --ambar:#f26a21;
+    --fundo:#ffffff; --cinza-bg:#f2f6f7; --texto:#22313f; --cinza:#6b7c8c; --borda:#e1eaee;
+    --whats:#25d366;
   }
   html{scroll-behavior:smooth}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--creme);color:var(--texto)}
+  html,body{overflow-x:hidden}
+  body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto)}
   a{text-decoration:none;color:inherit}
   button{font-family:inherit;cursor:pointer}
+  img{max-width:100%}
   .container{max-width:1200px;margin:0 auto;padding:0 20px}
-  .topo{background:var(--verde);color:#fff;font-size:13px}
-  .topo .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-top:8px;padding-bottom:8px}
-  .topo a{font-weight:700}
-  header{background:rgba(251,250,243,.95);position:sticky;top:0;z-index:50;border-bottom:1px solid #e5e7d8}
-  .header-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px}
+
+  /* Cabecalho teal estilo Cobasi */
+  .site-header{position:sticky;top:0;z-index:60;background:var(--teal);box-shadow:0 2px 10px rgba(0,60,70,.18)}
+  .header-in{display:flex;align-items:center;gap:22px;padding-top:14px;padding-bottom:14px}
   .logo{display:flex;align-items:center;gap:10px}
-  .logo-ico{width:44px;height:44px;border-radius:14px;background:var(--verde);display:grid;place-items:center;font-size:24px}
-  .logo b{font-size:22px;color:#052e16;display:block;line-height:1}
-  .logo b span{color:var(--verde2)}
-  .logo small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#b45309;font-weight:800}
-  nav.menu{display:flex;gap:4px}
-  nav.menu a{padding:8px 13px;border-radius:999px;font-size:14px;font-weight:600;color:#44403c}
-  nav.menu a:hover{background:#ecfdf5;color:var(--verde)}
-  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 20px;font-weight:800;font-size:14px;transition:.15s}
-  .btn-verde{background:var(--verde);color:#fff}
-  .btn-verde:hover{background:#0f4023}
-  .btn-branco{background:#fff;color:var(--verde);border:1px solid #d6d3d1}
-  .btn-amber{background:var(--ambar);color:#451a03}
-  .btn-carrinho{position:relative;background:#fff;border:1px solid #d6d3d1;color:var(--verde)}
-  .badge-qtd{position:absolute;top:-7px;right:-7px;background:#dc2626;color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
-  .hero{padding:44px 0 56px;background:radial-gradient(ellipse at top right,rgba(245,197,66,.35),transparent 55%),radial-gradient(ellipse at bottom left,rgba(20,83,45,.12),transparent 60%)}
-  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
-  .selo{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #fde68a;font-weight:800;font-size:13px;border-radius:999px;padding:6px 14px}
-  h1{font-size:clamp(36px,5vw,58px);line-height:1.05;color:#052e16;margin-top:16px}
-  h1 u{text-decoration:none;border-bottom:6px solid var(--ambar)}
-  .hero p.lead{font-size:18px;line-height:1.6;color:#57534e;margin-top:18px;max-width:520px}
-  .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .site-header .logo{flex-direction:column;align-items:flex-start;gap:1px;flex-shrink:0}
+  .logo-txt{font-size:31px;font-weight:900;font-style:italic;color:#fff;letter-spacing:-.5px;line-height:1}
+  .logo-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--laranja);margin-left:3px;vertical-align:top}
+  .logo small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#cdeef1;font-weight:800}
+  .logo-ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px}
+  .logo b{color:#173042}
+  .busca-topo{flex:1;max-width:560px;position:relative}
+  .busca-topo input{width:100%;height:48px;border-radius:999px;border:0;padding:0 58px 0 20px;font-size:15px;outline:none;background:#fff;color:var(--texto)}
+  .btn-busca-topo{position:absolute;right:6px;top:6px;width:36px;height:36px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center}
+  .btn-busca-topo:hover{background:#eef6f7}
+  .busca-topo-mobile-wrap{display:none}
+  .header-acoes{display:flex;align-items:center;gap:16px;flex-shrink:0}
+  .header-fone{display:flex;align-items:center;gap:9px;color:#fff;font-weight:800;font-size:15px;line-height:1.2}
+  .header-fone small{display:block;font-size:11px;font-weight:600;color:#cdeef1}
+  .btn-carrinho-topo{position:relative;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);font-size:22px;display:grid;place-items:center;color:#fff}
+  .badge-qtd{position:absolute;top:-4px;right:-4px;background:var(--laranja);color:#fff;font-size:11px;font-weight:900;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--teal)}
+
+  /* Menu branco abaixo do cabecalho */
+  .nav-bar{background:#fff;border-bottom:1px solid var(--borda)}
+  .nav-in{display:flex;align-items:center;gap:2px;overflow-x:auto;padding-top:7px;padding-bottom:7px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav-in::-webkit-scrollbar{display:none}
+  .nav-in button,.nav-in a{white-space:nowrap;background:none;border:0;padding:8px 13px;border-radius:999px;font-size:14px;font-weight:700;color:#33475b}
+  .nav-in button:hover,.nav-in a:hover{background:#eef6f7;color:var(--teal-dark)}
+  .nav-in .nav-promo{color:var(--laranja);font-weight:900}
+
+  /* Faixa laranja de promocoes */
+  .faixa-promo{display:block;background:var(--laranja);color:#fff;text-align:center;font-weight:800;font-size:14px;border-radius:999px;padding:12px 18px;margin-top:16px}
+  .faixa-promo:hover{background:var(--laranja-dark)}
+
+  /* Hero estilo banner */
+  .hero{padding:20px 0 10px;background:#fff}
+  .banner{display:grid;grid-template-columns:1.05fr .95fr;background:#e9f4f5;border-radius:24px;overflow:hidden}
+  .banner-txt{padding:42px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  .selo{display:inline-block;background:#fff;color:var(--teal-dark);border:1px solid #cfe3e6;font-weight:800;font-size:13px;border-radius:999px;padding:7px 14px}
+  h1{font-size:clamp(30px,4.5vw,48px);line-height:1.12;color:#14303e;font-weight:900;margin-top:16px}
+  .banner-txt p{color:#4c6373;line-height:1.6;margin-top:14px;max-width:480px;font-size:16px}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
   .hero-btns .btn{padding:14px 24px;font-size:15px}
-  .stats{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
-  .stat{background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:12px 16px;text-align:center;min-width:118px}
-  .stat b{color:var(--verde);font-size:17px;display:block}
-  .stat span{font-size:12px;color:var(--cinza);font-weight:600}
-  .hero-foto{position:relative}
-  .hero-foto img{width:100%;height:400px;object-fit:cover;border-radius:28px;border:5px solid #fff;box-shadow:0 24px 50px rgba(5,46,22,.22);transform:rotate(1deg)}
-  .off{position:absolute;top:-14px;right:10px;background:var(--ambar);color:#052e16;font-weight:900;border-radius:999px;padding:8px 16px;transform:rotate(3deg);box-shadow:0 8px 20px rgba(0,0,0,.18)}
-  .faixa{background:var(--verde);color:#fff}
-  .faixa .container{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:26px;padding-bottom:26px}
-  .faixa div{display:flex;gap:12px}
-  .faixa .ic{font-size:26px}
-  .faixa b{display:block}
-  .faixa span{font-size:13px;color:#bbf7d0;opacity:.9;line-height:1.45}
-  section{padding:52px 0}
-  .kicker{font-size:12px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#b45309}
-  h2.titulo{font-size:clamp(28px,4vw,38px);color:#052e16;margin-top:6px}
-  .sub{color:var(--cinza);margin-top:8px;max-width:640px;line-height:1.6}
+  .hero-info{margin-top:18px;font-size:13px;color:#71879c;font-weight:700}
+  .banner-foto img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
+
+  /* Atalhos em pílula estilo Cobasi */
+  .atalhos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+  .atalho{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f1f4f5;border-radius:999px;padding:9px 9px 9px 20px;transition:.15s}
+  .atalho:hover{background:#e6eef0}
+  .atalho b{display:block;font-size:14px;color:#22313f;line-height:1.25}
+  .atalho small{display:block;font-size:12px;color:#71879c;margin-top:2px}
+  .atalho-ico{width:46px;height:46px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;font-weight:900}
+  .fundo-laranja{background:var(--laranja)}
+  .fundo-verde{background:#6ab04c}
+  .fundo-azul{background:var(--teal)}
+  .fundo-roxo{background:#f08a7a}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:11px 20px;font-weight:800;font-size:14px;transition:.15s}
+  .btn-laranja{background:var(--laranja);color:#fff}
+  .btn-laranja:hover{background:var(--laranja-dark)}
+  .btn-verde{background:var(--teal);color:#fff}
+  .btn-verde:hover{background:var(--teal-dark)}
+  .btn-branco{background:#fff;color:var(--teal-dark);border:1px solid #cfdde3}
+  .btn-branco:hover{background:#eef6f7}
+
+  section{padding:46px 0}
+  .kicker{display:none}
+  h2.titulo{font-size:clamp(24px,3.5vw,34px);color:#173042;font-weight:900}
+  .sub{color:#5f7485;margin-top:8px;max-width:640px;line-height:1.6}
+
   .cats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px}
   .cat{background:#fff;border:1px solid var(--borda);border-radius:20px;padding:18px 14px;text-align:left;transition:.15s}
-  .cat:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(5,46,22,.10)}
-  .cat .ic{font-size:28px;display:block}
-  .cat b{display:block;color:#052e16;margin-top:8px}
+  .cat:hover{box-shadow:0 8px 20px rgba(0,60,70,.10)}
+  .cat .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#eef6f7;font-size:26px}
+  .cat b{display:block;color:#173042;margin-top:10px}
   .cat span{font-size:12px;color:var(--cinza);line-height:1.4;display:block;margin-top:3px}
+
   .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
-  .chip{border:1px solid #d6d3d1;background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;color:#57534e}
-  .chip.ativo{background:var(--verde);color:#fff;border-color:var(--verde)}
-  .chip.ativo-ambar{background:var(--ambar);color:#451a03;border-color:var(--ambar)}
+  .chip{border:1px solid #cfdde3;background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;color:#4c6373}
+  .chip.ativo{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .chip.ativo-ambar{background:var(--laranja);color:#fff;border-color:var(--laranja)}
   .busca{flex:1;min-width:220px;position:relative}
-  .busca input{width:100%;height:44px;border-radius:999px;border:1px solid #d6d3d1;padding:0 18px;font-size:14px;outline:none;background:#fff}
-  .busca input:focus{border-color:var(--verde2)}
-  .ordenar{height:44px;border-radius:999px;border:1px solid #d6d3d1;padding:0 14px;font-weight:700;background:#fff}
+  .busca input{width:100%;height:44px;border-radius:999px;border:1px solid #cfdde3;padding:0 18px;font-size:14px;outline:none;background:#fff}
+  .busca input:focus{border-color:var(--teal)}
+  .ordenar{height:44px;border-radius:999px;border:1px solid #cfdde3;padding:0 14px;font-weight:700;background:#fff;color:var(--texto)}
   .resultados{font-size:14px;color:var(--cinza);font-weight:600;margin-top:18px}
   .grade{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
-  .card{background:#fff;border:1px solid var(--borda);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
-  .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(5,46,22,.13)}
-  .card-img{height:150px;display:grid;place-items:center;font-size:66px;position:relative}
-  .card-img .tag{position:absolute;top:10px;left:10px;background:var(--verde);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px}
-  .card-img .esp{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px}
-  .card-img .categ{position:absolute;bottom:10px;left:10px;background:rgba(255,255,255,.85);font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--verde);border-radius:999px;padding:3px 9px}
+  .card{background:#fff;border:1px solid var(--borda);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+  .card:hover{box-shadow:0 10px 24px rgba(0,60,70,.10)}
+  .card-img{height:160px;display:grid;place-items:center;font-size:64px;background:#f2f6f7}
   .card-body{padding:16px;display:flex;flex-direction:column;flex:1}
-  .card-body h3{color:#052e16;font-size:16px;line-height:1.35}
+  .card-body h3{color:#173042;font-size:15px;line-height:1.35;font-weight:800}
   .card-body p{font-size:13px;color:var(--cinza);line-height:1.55;margin-top:6px;flex:1}
-  .preco-linha{display:flex;align-items:flex-end;justify-content:space-between;margin-top:14px;gap:8px}
-  .preco small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;color:#a8a29e}
-  .preco b{font-size:23px;color:var(--verde)}
-  .preco .de{font-size:12px;color:#a8a29e;text-decoration:line-through;display:block}
-  .acoes{display:flex;gap:6px}
-  .btn-add{background:var(--verde);color:#fff;border:0;border-radius:999px;padding:10px 15px;font-weight:800;font-size:13px}
-  .btn-add:hover{background:#0f4023}
-  .btn-link{width:38px;height:38px;border-radius:50%;border:1px solid #d6d3d1;background:#fff;display:grid;place-items:center;font-size:15px}
-  .vazio{text-align:center;padding:56px 20px;background:#fff;border:1px dashed #d6d3d1;border-radius:22px;margin-top:16px}
+  .preco{margin-top:14px}
+  .preco .de{display:block;font-size:12px;color:#9db2c0;text-decoration:line-through}
+  .preco b{font-size:23px;color:#173042;font-weight:900}
+  .btn-add{margin-top:12px;width:100%;background:var(--laranja);color:#fff;border:0;border-radius:999px;padding:13px;font-weight:800;font-size:14px}
+  .btn-add:hover{background:var(--laranja-dark)}
+  .link-oficial{margin-top:10px;text-align:center;font-size:12px;color:#71879c;text-decoration:underline}
+  .link-oficial:hover{color:var(--teal-dark)}
+  .vazio{text-align:center;padding:56px 20px;background:#fff;border:1px dashed #cfdde3;border-radius:22px;margin-top:16px}
   .vazio .big{font-size:52px}
-  .promo{background:linear-gradient(135deg,#fbbf24,#fde68a);border-radius:28px;padding:38px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
-  .promo h2{font-size:clamp(26px,4vw,36px);color:#052e16;line-height:1.15}
-  .promo p{color:#78350f;margin-top:10px;line-height:1.6;max-width:480px}
+
+  .promo{background:var(--laranja);border-radius:24px;padding:38px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
+  .promo .selo{background:#fff;color:var(--laranja-dark);border-color:#fff}
+  .promo h2{font-size:clamp(26px,4vw,36px);color:#fff;line-height:1.15;margin-top:14px;font-weight:900}
+  .promo p{color:#ffe9d9;margin-top:10px;line-height:1.6;max-width:480px}
   .promo-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .promo-mini div{background:rgba(255,255,255,.85);border-radius:18px;padding:16px;text-align:center}
-  .promo-mini .e{font-size:30px}
-  .promo-mini b{display:block;color:#052e16;font-size:14px;margin-top:4px}
-  .promo-mini span{font-weight:900;color:var(--verde)}
+  .promo-mini div{background:#fff;border-radius:16px;padding:16px;text-align:center}
+  .promo-mini .e{display:none}
+  .promo-mini b{display:block;color:#173042;font-size:14px}
+  .promo-mini span{font-weight:900;color:var(--laranja-dark);font-size:17px}
+
   .sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
   .sobre-fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .sobre-fotos img{width:100%;height:200px;object-fit:cover;border-radius:20px}
   .sobre-fotos img:nth-child(2),.sobre-fotos img:nth-child(4){margin-top:22px}
-  .anos{background:var(--verde);color:#fff;border-radius:20px;height:200px;display:flex;flex-direction:column;justify-content:center;padding:20px;margin-top:22px}
-  .anos b{font-size:42px;color:var(--ambar)}
+  .anos{background:var(--teal);color:#fff;border-radius:20px;height:200px;display:flex;flex-direction:column;justify-content:center;padding:20px;margin-top:22px}
+  .anos b{font-size:42px;color:#fff}
   .check{list-style:none;margin-top:18px}
-  .check li{display:flex;gap:10px;font-weight:600;color:#44403c;padding:7px 0}
-  .check li::before{content:"✓";background:#dcfce7;color:var(--verde);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;flex-shrink:0}
+  .check li{display:flex;gap:10px;font-weight:600;color:#33475b;padding:7px 0}
+  .check li::before{content:"✓";background:#e6f4f5;color:var(--teal-dark);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;flex-shrink:0}
+
   .depo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
-  .depo figure{background:#fff;border:1px solid var(--borda);border-radius:22px;padding:22px}
-  .depo .estrelas{color:var(--ambar);letter-spacing:2px}
-  .depo blockquote{color:#57534e;line-height:1.65;margin-top:10px}
-  .depo figcaption{margin-top:14px;font-weight:800;color:#052e16}
+  .depo figure{background:#fff;border:1px solid var(--borda);border-radius:20px;padding:22px}
+  .depo .estrelas{color:var(--laranja);letter-spacing:2px}
+  .depo blockquote{color:#4c6373;line-height:1.65;margin-top:10px}
+  .depo figcaption{margin-top:14px;font-weight:800;color:#173042}
   .depo figcaption span{color:var(--cinza);font-weight:600;font-size:13px}
-  .contato{background:#052e16;color:#fff}
+
+  .contato{background:#0c3b45;color:#fff}
   .contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-  .contato h2{font-size:clamp(28px,4vw,38px)}
+  .contato h2{font-size:clamp(26px,4vw,36px);font-weight:900}
   .card-info{display:flex;gap:14px;background:rgba(255,255,255,.06);border-radius:18px;padding:16px;margin-top:14px;transition:.15s}
   .card-info:hover{background:rgba(255,255,255,.11)}
   .card-info .ic{font-size:24px}
   .card-info b{display:block}
-  .card-info span{font-size:13px;color:#bbf7d0;opacity:.85}
+  .card-info span{font-size:13px;color:#a9c6cf}
   .mapa{border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.15);min-height:380px}
   .mapa iframe{width:100%;height:100%;min-height:380px;border:0}
-  footer{background:#041f0e;color:#d1fae5}
+
+  footer{background:#062830;color:#cfe6ec}
   .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;padding:44px 0}
+  footer .logo b{color:#fff}
   footer h4{margin-bottom:12px;color:#fff}
-  footer li{list-style:none;padding:5px 0;font-size:14px;color:#a7f3d0;opacity:.85}
-  footer a:hover{color:var(--ambar)}
-  .foot-base{border-top:1px solid rgba(255,255,255,.1);padding:16px 0;font-size:12px;color:#6ee7b7;opacity:.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-  /* Carrinho (drawer) */
-  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90;opacity:0;pointer-events:none;transition:.2s}
+  footer li{list-style:none;padding:5px 0;font-size:14px;color:#a9c6cf}
+  footer a:hover{color:#ffb38a}
+  .foot-base{border-top:1px solid rgba(255,255,255,.1);padding:16px 0;font-size:12px;color:#8fb6bf;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  /* Carrinho lateral */
+  .overlay{position:fixed;inset:0;background:rgba(10,30,40,.45);z-index:90;opacity:0;pointer-events:none;transition:.2s}
   .overlay.aberto{opacity:1;pointer-events:auto}
   .carrinho{position:fixed;top:0;right:-420px;width:min(400px,94vw);height:100dvh;background:#fff;z-index:100;transition:right .25s;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.25)}
   .carrinho.aberto{right:0}
-  .carrinho header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--borda);position:static;background:#fff}
-  .carrinho header b{font-size:18px;color:#052e16}
-  .fechar{border:0;background:#f5f5f4;width:36px;height:36px;border-radius:50%;font-size:16px}
+  .carrinho header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--borda);position:static;background:#fff;box-shadow:none}
+  .carrinho header b{font-size:18px;color:#173042}
+  .fechar{border:0;background:#f2f6f7;width:36px;height:36px;border-radius:50%;font-size:16px}
   .itens{flex:1;overflow-y:auto;padding:16px 20px}
-  .item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f5f5f4}
-  .item .e{font-size:34px;background:var(--creme);width:58px;height:58px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
-  .item b{font-size:14px;color:#052e16;display:block;line-height:1.35}
-  .item .p{color:var(--verde);font-weight:900}
+  .item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f2f6f7}
+  .item .e{font-size:34px;background:#f2f6f7;width:58px;height:58px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+  .item b{font-size:14px;color:#173042;display:block;line-height:1.35}
+  .item .p{color:var(--teal-dark);font-weight:900}
   .qtd{display:flex;align-items:center;gap:8px;margin-top:6px}
-  .qtd button{width:28px;height:28px;border-radius:50%;border:1px solid #d6d3d1;background:#fff;font-weight:900}
+  .qtd button{width:28px;height:28px;border-radius:50%;border:1px solid #cfdde3;background:#fff;font-weight:900}
   .remover{margin-left:auto;border:0;background:none;color:#dc2626;font-weight:700;font-size:13px;align-self:flex-start}
   .carrinho-vazio{text-align:center;color:var(--cinza);padding:48px 10px}
   .carrinho-vazio .big{font-size:54px}
-  .rodape-carrinho{padding:18px 20px;border-top:1px solid var(--borda);background:var(--creme)}
-  .linha{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;color:#57534e}
-  .linha.total{font-size:18px;font-weight:900;color:#052e16;border-top:1px dashed #d6d3d1;margin-top:8px;padding-top:12px}
+  .rodape-carrinho{padding:18px 20px;border-top:1px solid var(--borda);background:#f7fafb}
+  .linha{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;color:#4c6373}
+  .linha.total{font-size:18px;font-weight:900;color:#173042;border-top:1px dashed #cfdde3;margin-top:8px;padding-top:12px}
   .cupom{display:flex;gap:8px;margin:12px 0}
-  .cupom input{flex:1;height:42px;border:1px solid #d6d3d1;border-radius:999px;padding:0 14px;text-transform:uppercase;font-weight:700;min-width:0}
-  .cupom button{border-radius:999px;border:1px solid var(--verde);background:#fff;color:var(--verde);font-weight:800;padding:0 16px}
+  .cupom input{flex:1;height:42px;border:1px solid #cfdde3;border-radius:999px;padding:0 14px;text-transform:uppercase;font-weight:700;min-width:0}
+  .cupom button{border-radius:999px;border:1px solid var(--teal);background:#fff;color:var(--teal-dark);font-weight:800;padding:0 16px}
   .msg-cupom{font-size:13px;font-weight:700;min-height:18px}
-  .msg-cupom.ok{color:var(--verde2)}
+  .msg-cupom.ok{color:var(--teal-dark)}
   .msg-cupom.erro{color:#dc2626}
   .finalizar{width:100%;background:var(--whats);color:#fff;border:0;border-radius:999px;padding:15px;font-size:16px;font-weight:900;margin-top:10px}
   .finalizar:hover{filter:brightness(.95)}
   .finalizar:disabled{background:#a8a29e;cursor:not-allowed}
-  .continuar{width:100%;background:none;border:0;color:var(--verde);font-weight:800;padding:12px}
-  .flutuante{position:fixed;bottom:22px;right:22px;z-index:80;width:56px;height:56px;border-radius:50%;background:var(--whats);display:grid;place-items:center;font-size:26px;box-shadow:0 12px 28px rgba(5,46,22,.3);border:0}
-  .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#052e16;color:#fff;font-weight:800;border-radius:999px;padding:13px 22px;z-index:120;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 14px 34px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+  .continuar{width:100%;background:none;border:0;color:var(--teal-dark);font-weight:800;padding:12px}
+  .flutuante{position:fixed;bottom:22px;right:22px;z-index:80;width:56px;height:56px;border-radius:50%;background:var(--whats);display:grid;place-items:center;font-size:26px;box-shadow:0 12px 28px rgba(0,60,70,.3);border:0}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#173042;color:#fff;font-weight:800;border-radius:999px;padding:13px 22px;z-index:120;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 14px 34px rgba(0,0,0,.3);max-width:92vw;text-align:center}
   .toast.mostrar{opacity:1;transform:translate(-50%,0)}
+
   /* Responsivo */
   @media(max-width:1000px){
     .grade{grid-template-columns:repeat(3,1fr)}
     .cats{grid-template-columns:repeat(3,1fr)}
-    .faixa .container{grid-template-columns:1fr 1fr}
+    .atalhos{grid-template-columns:1fr 1fr}
+    .banner{grid-template-columns:1fr}
+    .banner-foto img{min-height:220px;height:240px}
     .depo{grid-template-columns:1fr}
+    .sobre-grid,.contato-grid{grid-template-columns:1fr}
   }
   @media(max-width:760px){
-    nav.menu{display:none}
-    .hero-grid,.sobre-grid,.contato-grid,.promo{grid-template-columns:1fr}
-    .hero-foto img{height:280px}
-    .grade{grid-template-columns:1fr 1fr}
-    .cats{grid-template-columns:1fr 1fr}
-    .foot-grid{grid-template-columns:1fr}
-    .promo{padding:26px}
+    .container{padding:0 16px}
+    section{padding:34px 0}
+    .busca-topo-desktop{display:none}
+    .busca-topo-mobile-wrap{display:block;padding-bottom:12px}
+    .header-in{gap:12px;padding-top:12px;padding-bottom:10px}
+    .logo-txt{font-size:24px}
+    .header-fone{display:none}
+    .btn-carrinho-topo{width:44px;height:44px;font-size:20px}
+    .hero{padding-top:14px}
+    .banner-txt{padding:26px 20px}
+    .hero-btns{flex-direction:column}
+    .hero-btns .btn{width:100%}
+    .cats{grid-template-columns:repeat(2,1fr)}
+    .grade{grid-template-columns:repeat(2,1fr);gap:12px}
+    .card-img{height:118px;font-size:50px}
+    .card-body{padding:13px}
+    .toolbar{gap:8px}
+    .toolbar .busca{flex:1 1 100%;order:10}
+    .toolbar .ordenar{flex:1 1 100%;order:11;height:48px;font-size:16px}
+    .busca input{height:48px;font-size:16px}
+    .chip{padding:10px 14px;min-height:42px}
+    .promo{grid-template-columns:1fr;padding:26px 20px}
+    .sobre-fotos img{height:160px}
+    .sobre-fotos img:nth-child(2),.sobre-fotos img:nth-child(4){margin-top:0}
+    .anos{height:auto;min-height:160px;margin-top:0}
+    .contato-grid{grid-template-columns:1fr;gap:24px}
+    .mapa,.mapa iframe{min-height:300px}
+    .foot-grid{grid-template-columns:1fr;gap:24px;padding:34px 0}
+    .foot-base{justify-content:center;text-align:center}
+    .carrinho{width:min(420px,100vw)}
+    .flutuante{bottom:16px;right:16px;width:52px;height:52px;font-size:24px}
+    .toast{bottom:82px;width:calc(100vw - 32px);font-size:14px}
+    .faixa-promo{font-size:13px;padding:11px 14px;margin-top:12px}
   }
-  @media(max-width:440px){ .grade{grid-template-columns:1fr} }
+  @media(max-width:560px){
+    .grade{grid-template-columns:1fr}
+    .card-img{height:130px}
+    .btn-add{min-height:46px;font-size:15px}
+    .atalhos{grid-template-columns:1fr}
+    .promo-mini{grid-template-columns:1fr 1fr}
+  }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <!-- ========== HTML ========== -->
-<div class="topo"><div class="container">
-  <span>🕗 Seg a sáb · 8h às 19h · Partenon, Porto Alegre</span>
-  <a href="https://wa.me/5551996934147?text=Ol%C3%A1%2C%20Agro%20Meyer!" target="_blank" rel="noopener">💬 (51) 99693-4147</a>
-</div></div>
-
-<header><div class="container header-in">
+<header class="site-header"><div class="container header-in">
   <a class="logo" href="#inicio">
-    <span class="logo-ico">🐾</span>
-    <span><b>Agro<span>Meyer</span></b><small>Pet Shop · Porto Alegre</small></span>
+    <span class="logo-txt">AgroMeyer<i class="logo-dot"></i></span>
+    <small>Pet Shop · Porto Alegre</small>
   </a>
-  <nav class="menu">
-    <a href="#inicio">Início</a><a href="#produtos">Produtos</a><a href="#promocoes">Promoções</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
-  </nav>
-  <div style="display:flex;gap:8px;align-items:center">
-    <button class="btn btn-carrinho" id="btnAbrirCarrinho" aria-label="Abrir carrinho">🛒 Carrinho <span class="badge-qtd" id="badgeQtd" style="display:none">0</span></button>
-    <a class="btn btn-verde" href="https://wa.me/5551996934147?text=Ol%C3%A1%2C%20Agro%20Meyer!%20Quero%20saber%20mais%20sobre%20os%20produtos%20para%20o%20meu%20pet.%20%F0%9F%90%BE" target="_blank" rel="noopener">💬 Pedir pelo WhatsApp</a>
+  <div class="busca-topo busca-topo-desktop">
+    <input class="input-busca-topo" type="search" placeholder="Para seu pet, procure aqui" aria-label="Buscar produtos">
+    <button class="btn-busca-topo" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f26a21" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button>
   </div>
-</div></header>
+  <div class="header-acoes">
+    <a class="header-fone" href="https://wa.me/5551996934147" target="_blank" rel="noopener">💬<span>(51) 99693-4147<small>Peça pelo WhatsApp</small></span></a>
+    <button class="btn-carrinho-topo" id="btnAbrirCarrinho" aria-label="Abrir carrinho">🛒<span class="badge-qtd" id="badgeQtd" style="display:none">0</span></button>
+  </div>
+</div>
+<div class="container busca-topo-mobile-wrap">
+  <div class="busca-topo busca-topo-mobile">
+    <input class="input-busca-topo" type="search" placeholder="Para seu pet, procure aqui" aria-label="Buscar produtos">
+    <button class="btn-busca-topo" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f26a21" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button>
+  </div>
+</div>
+</header>
+<nav class="nav-bar"><div class="container nav-in">
+  <button data-nav-esp="Todos">☰ Todos</button>
+  <button data-nav-esp="Cães">Cães</button>
+  <button data-nav-esp="Gatos">Gatos</button>
+  <button data-nav-cat="Rações">Rações</button>
+  <button data-nav-cat="Petiscos">Petiscos</button>
+  <button data-nav-cat="Medicamentos">Medicamentos</button>
+  <a class="nav-promo" href="#promocoes">Promoções</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#contato">Contato</a>
+</div></nav>
+<div class="container"><a class="faixa-promo" href="#promocoes">Confira as promoções da semana — até 10% OFF</a></div>
 
-<section class="hero" id="inicio"><div class="container hero-grid">
-  <div>
-    <span class="selo">⭐ Empresa familiar · há mais de 10 anos em POA</span>
-    <h1>O melhor para o seu pet, <u>com carinho</u> de família.</h1>
-    <p class="lead">Na Agro Meyer, no bairro Partenon, você encontra rações, petiscos, medicamentos veterinários e tudo para cães e gatos — com <b>atendimento humanizado</b>, <b>entrega rápida</b> e dicas reais de quem entende de pets.</p>
-    <div class="hero-btns">
-      <a class="btn btn-verde" href="#produtos">🛍️ Ver produtos e comprar</a>
-      <a class="btn btn-branco" href="https://wa.me/5551996934147" target="_blank" rel="noopener">💬 (51) 99693-4147</a>
+<section class="hero" id="inicio"><div class="container">
+  <div class="banner">
+    <div class="banner-txt">
+      <span class="selo">Empresa familiar há mais de 10 anos em Porto Alegre</span>
+      <h1>O melhor para o seu pet, com carinho de família.</h1>
+      <p>Rações, petiscos e medicamentos para cães e gatos, com atendimento humanizado e entrega rápida no Partenon e região.</p>
+      <div class="hero-btns">
+        <a class="btn btn-laranja" href="#produtos">Ver produtos e comprar</a>
+        <a class="btn btn-branco" href="https://wa.me/5551996934147" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+      </div>
+      <p class="hero-info">Seg a sáb · 8h às 19h · Av. Bento Gonçalves, 2643 — Partenon</p>
     </div>
-    <div class="stats">
-      <div class="stat"><b>+10 anos</b><span>de experiência</span></div>
-      <div class="stat"><b>Entrega rápida</b><span>em Porto Alegre</span></div>
-      <div class="stat"><b>Até 10% OFF</b><span>em promoções</span></div>
-    </div>
+    <div class="banner-foto"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1400&auto=format&fit=crop" alt="Cães felizes correndo"></div>
   </div>
-  <div class="hero-foto">
-    <span class="off">🏷️ Até 10% OFF</span>
-    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1400&auto=format&fit=crop" alt="Cães felizes correndo">
+  <div class="atalhos">
+    <a class="atalho" href="#contato"><span class="atalho-txt"><b>Entrega rápida</b><small>Receba em Porto Alegre</small></span><span class="atalho-ico fundo-laranja">🚚</span></a>
+    <a class="atalho" href="https://wa.me/5551996934147" target="_blank" rel="noopener"><span class="atalho-txt"><b>Peça pelo WhatsApp</b><small>Resposta rápida</small></span><span class="atalho-ico fundo-verde">💬</span></a>
+    <a class="atalho" href="#promocoes"><span class="atalho-txt"><b>Promoções</b><small>Até 10% OFF toda semana</small></span><span class="atalho-ico fundo-azul">%</span></a>
+    <a class="atalho" href="#sobre"><span class="atalho-txt"><b>Atendimento humanizado</b><small>Dicas reais para seu pet</small></span><span class="atalho-ico fundo-roxo">✚</span></a>
   </div>
 </div></section>
-
-<div class="faixa"><div class="container">
-  <div><span class="ic">💚</span><div><b>Atendimento humanizado</b><span>Dicas reais e acolhimento, sem pressa.</span></div></div>
-  <div><span class="ic">🚚</span><div><b>Entrega rápida</b><span>Peça online e receba em POA.</span></div></div>
-  <div><span class="ic">🛡️</span><div><b>Produtos selecionados</b><span>Marcas confiáveis para seu pet.</span></div></div>
-  <div><span class="ic">🩺</span><div><b>Cuidado veterinário</b><span>Orientação para proteger a saúde.</span></div></div>
-</div></div>
 
 <section id="categorias"><div class="container">
   <p class="kicker">Nossas categorias</p>
@@ -252,9 +334,9 @@
   <p class="sub">Preços do nosso site oficial. Adicione ao carrinho e finalize pelo WhatsApp — a gente confirma estoque e entrega com você.</p>
 
   <div class="toolbar">
-    <button class="chip ativo" data-especie="Todos">🐾 Todos</button>
-    <button class="chip" data-especie="Cães">🐶 Cães</button>
-    <button class="chip" data-especie="Gatos">🐱 Gatos</button>
+    <button class="chip ativo" data-especie="Todos">Todos</button>
+    <button class="chip" data-especie="Cães">Cães</button>
+    <button class="chip" data-especie="Gatos">Gatos</button>
     <span style="width:8px"></span>
     <button class="chip ativo-ambar" data-cat="Todas">Todas</button>
     <button class="chip" data-cat="Rações">Rações</button>
@@ -283,12 +365,12 @@
 <section id="promocoes"><div class="container">
   <div class="promo">
     <div>
-      <span class="selo" style="background:#052e16;color:#fcd34d;border-color:#052e16">🏷️ Promoções da loja</span>
+      <span class="selo">Promoções da loja</span>
       <h2>Os melhores produtos com até 10% de desconto!</h2>
       <p>Use o cupom <b>AGROMEYER10</b> no carrinho e ganhe 10% OFF no seu pedido de demonstração. Combine a entrega pelo WhatsApp.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
-        <a class="btn btn-verde" href="#produtos">🛍️ Aproveitar ofertas</a>
-        <button class="btn btn-branco" id="btnCopiarCupom">📋 Copiar cupom AGROMEYER10</button>
+        <a class="btn btn-verde" href="#produtos">Aproveitar ofertas</a>
+        <button class="btn btn-branco" id="btnCopiarCupom">Copiar cupom AGROMEYER10</button>
       </div>
     </div>
     <div class="promo-mini">
@@ -378,7 +460,7 @@
 <!-- Carrinho lateral -->
 <div class="overlay" id="overlay"></div>
 <aside class="carrinho" id="carrinho" aria-label="Carrinho de compras">
-  <header><b>🛒 Seu carrinho</b><button class="fechar" id="btnFecharCarrinho" aria-label="Fechar carrinho">✕</button></header>
+  <header><b>Seu carrinho</b><button class="fechar" id="btnFecharCarrinho" aria-label="Fechar carrinho">✕</button></header>
   <div class="itens" id="itensCarrinho"></div>
   <div class="rodape-carrinho">
     <div class="cupom">
@@ -390,7 +472,7 @@
     <div class="linha" id="linhaDesconto" style="display:none;color:var(--verde2)"><span>Desconto (AGROMEYER10)</span><b id="valorDesconto">- R$ 0,00</b></div>
     <div class="linha"><span>Entrega</span><b id="entrega">A combinar no WhatsApp</b></div>
     <div class="linha total"><span>Total</span><b id="total">R$ 0,00</b></div>
-    <button class="finalizar" id="btnFinalizar" disabled>💬 Finalizar pelo WhatsApp</button>
+    <button class="finalizar" id="btnFinalizar" disabled>Finalizar pelo WhatsApp</button>
     <button class="continuar" id="btnContinuar">← Continuar comprando</button>
   </div>
 </aside>
@@ -418,21 +500,21 @@
   ];
 
   const PRODUTOS = [
-    { id:1,  nome:"Churu Cães de Frango com Atum", preco:24.90, de:27.90, cat:"Petiscos", esp:"Cães", tag:"Mais vendido", emoji:"🦴", cor:"linear-gradient(135deg,#ffedd5,#fef3c7)", desc:"Petisco cremoso irresistível para cães — o mimo favorito no banho e no adestramento.", link:"https://www.agromeyer.com.br/caes/petiscos-e-ossinhos/churu-caes-de-frango-com-atum" },
-    { id:2,  nome:"Zuppy Premium Especial — Frango e Arroz", preco:124.90, de:null, cat:"Rações", esp:"Cães", tag:null, emoji:"🥣", cor:"linear-gradient(135deg,#d1fae5,#ecfdf5)", desc:"Ração premium especial para cães adultos de pequeno porte, sabor frango e arroz.", link:"https://www.agromeyer.com.br/caes/racoes/racao-seca/zuppy-premium-especial-caes-adultos-de-pequeno-porte-sabor-frango-e-arroz" },
-    { id:3,  nome:"Monello Bites Tranquilidade 100g", preco:11.90, de:null, cat:"Petiscos", esp:"Cães", tag:null, emoji:"🍪", cor:"linear-gradient(135deg,#ecfccb,#f7fee7)", desc:"Bites funcionais para mini e pequenos portes, ajudam a reduzir a ansiedade.", link:"https://www.agromeyer.com.br/caes/petiscos-e-ossinhos/monello-bites-caes-tranquilidade-mini-e-pequenos-100g" },
-    { id:4,  nome:"Golden Cookie Raças Pequenas", preco:18.90, de:null, cat:"Petiscos", esp:"Cães", tag:null, emoji:"🍖", cor:"linear-gradient(135deg,#fef3c7,#fffbeb)", desc:"Biscoitinhos crocantes da linha Golden para cães adultos de raças pequenas.", link:"https://www.agromeyer.com.br/caes/petiscos-e-ossinhos/biscoitos/golden-cookie-caes-adultos-racas-pequenas-krypto" },
-    { id:5,  nome:"Gran Plus Choice Adultos", preco:109.90, de:124.90, cat:"Rações", esp:"Cães", tag:"Premium", emoji:"🐶", cor:"linear-gradient(135deg,#ccfbf1,#f0fdfa)", desc:"Nutrição completa para cães adultos, com proteínas de alta digestibilidade.", link:"https://www.agromeyer.com.br/caes/racoes/racao-seca/gran-plus-caes-adultos-choice" },
-    { id:6,  nome:"Fanny Premium Raças Pequenas", preco:74.90, de:null, cat:"Rações", esp:"Cães", tag:null, emoji:"🐕", cor:"linear-gradient(135deg,#dcfce7,#f0fdf4)", desc:"Alimento premium para cães de raças pequenas, energia na medida certa.", link:"https://www.agromeyer.com.br/caes/racoes/racao-seca/fanny-premium-racas-pequenas" },
-    { id:7,  nome:"Dog Chow Extra Life — Carne, Frango e Arroz", preco:179.90, de:null, cat:"Rações", esp:"Cães", tag:null, emoji:"🌾", cor:"linear-gradient(135deg,#fef9c3,#fefce8)", desc:"Extra Life para adultos mini e pequenos: imunidade, pelagem e energia todos os dias.", link:"https://www.agromeyer.com.br/caes/racoes/racao-seca/dog-chow-extra-life-caes-adultos-carne-frango-e-arroz-minis-e-pequenos" },
-    { id:8,  nome:"Bomguy Premium Adultos Pequeno Porte", preco:94.90, de:null, cat:"Rações", esp:"Cães", tag:null, emoji:"🥩", cor:"linear-gradient(135deg,#ffedd5,#fff7ed)", desc:"Sabor frango, formulação premium para o dia a dia do seu companheiro.", link:"https://www.agromeyer.com.br/caes/racoes/racao-seca/bomguy-premium-adultos-pequeno-porte-sabor-frango" },
-    { id:9,  nome:"Lata Bomguy Premium Carne 280g", preco:9.90, de:null, cat:"Rações", esp:"Cães", tag:null, emoji:"🥫", cor:"linear-gradient(135deg,#fee2e2,#fef2f2)", desc:"Alimento úmido sabor carne — ideal para hidratar e variar a dieta.", link:"https://www.agromeyer.com.br/caes/racoes/racao-umida/lata-bomguy-premium-sabor-carne-280g" },
-    { id:10, nome:"Numelvi 31,6 mg — Coceira em Cães", preco:509.90, de:null, cat:"Medicamentos", esp:"Cães", tag:"Veterinário", emoji:"💊", cor:"linear-gradient(135deg,#e0f2fe,#f0f9ff)", desc:"Tratamento para coceira alérgica em cães. Fale com nossa equipe antes de usar.", link:"https://www.agromeyer.com.br/caes/medicamentos/antialergicos/numelvi-31-6-mg-tratamento-para-coceira-em-caes-30-comprimidos" },
-    { id:11, nome:"Zuppy Cat Premium Especial Úmido 170g", preco:12.90, de:null, cat:"Rações", esp:"Gatos", tag:null, emoji:"🐱", cor:"linear-gradient(135deg,#ede9fe,#f5f3ff)", desc:"Alimento úmido premium especial para gatos — hidratação e sabor em cada refeição.", link:"https://www.agromeyer.com.br/gatos/racoes/racao-umida/zuppy-cat-premium-especial-alimento-umido-170g" },
-    { id:12, nome:"Leroy Grille de Carne — Castrados", preco:23.90, de:null, cat:"Rações", esp:"Gatos", tag:"Castrados", emoji:"🐈", cor:"linear-gradient(135deg,#fce7f3,#fdf2f8)", desc:"Ração seca grille de carne formulada para gatos castrados.", link:"https://www.agromeyer.com.br/gatos/racoes/racao-seca/leroy-grille-de-carne-castrados" },
-    { id:13, nome:"Revolution Plus Gatos 2,6 a 5 kg", preco:111.90, de:null, cat:"Medicamentos", esp:"Gatos", tag:"Veterinário", emoji:"🛡️", cor:"linear-gradient(135deg,#e0e7ff,#eef2ff)", desc:"Antipulgas e carrapatos completo para gatos de 2,6 a 5 kg. Consulte a faixa de peso ideal.", link:"https://www.agromeyer.com.br/gatos/medicamentos/antipulgas-e-carrapatos/revolution-plus-para-gatos-de-2-6-a-5kg-0-50ml" },
-    { id:14, nome:"Revolution Plus Gatos 5,1 a 10 kg", preco:119.90, de:null, cat:"Medicamentos", esp:"Gatos", tag:null, emoji:"✨", cor:"linear-gradient(135deg,#dbeafe,#eff6ff)", desc:"Proteção completa para gatos maiores, de 5,1 a 10 kg.", link:"https://www.agromeyer.com.br/gatos/medicamentos/antipulgas-e-carrapatos/revolution-plus-para-gatos-de-5-1-a-10kg-1ml" },
-    { id:15, nome:"Churu Cães de Frango com Vegetais", preco:24.90, de:null, cat:"Petiscos", esp:"Cães", tag:null, emoji:"🥕", cor:"linear-gradient(135deg,#d1fae5,#f0fdf4)", desc:"Outra versão do petisco cremoso mais amado — agora com vegetais.", link:"https://www.agromeyer.com.br/caes/petiscos-e-ossinhos/churu-caes-de-frango-com-vegetais" },
+    { id:1,  nome:"Churu Cães de Frango com Atum", preco:24.90, de:27.90, cat:"Petiscos", esp:"Cães", tag:"Mais vendido", emoji:"🦴", cor:"#f2f6f7", desc:"Petisco cremoso irresistível para cães — o mimo favorito no banho e no adestramento.", link:"https://www.agromeyer.com.br/caes/petiscos-e-ossinhos/churu-caes-de-frango-com-atum" },
+    { id:2,  nome:"Zuppy Premium Especial — Frango e Arroz", preco:124.90, de:null, cat:"Rações", esp:"Cães", tag:null, emoji:"🥣", cor:"#f2f6f7", desc:"Ração premium especial para cães adultos de pequeno porte, sabor frango e arroz.", link:"https://www.agromeyer.com.br/caes/racoes/racao-seca/zuppy-premium-especial-caes-adultos-de-pequeno-porte-sabor-frango-e-arroz" },
+    { id:3,  nome:"Monello Bites Tranquilidade 100g", preco:11.90, de:null, cat:"Petiscos", esp:"Cães", tag:null, emoji:"🍪", cor:"#f2f6f7", desc:"Bites funcionais para mini e pequenos portes, ajudam a reduzir a ansiedade.", link:"https://www.agromeyer.com.br/caes/petiscos-e-ossinhos/monello-bites-caes-tranquilidade-mini-e-pequenos-100g" },
+    { id:4,  nome:"Golden Cookie Raças Pequenas", preco:18.90, de:null, cat:"Petiscos", esp:"Cães", tag:null, emoji:"🍖", cor:"#f2f6f7", desc:"Biscoitinhos crocantes da linha Golden para cães adultos de raças pequenas.", link:"https://www.agromeyer.com.br/caes/petiscos-e-ossinhos/biscoitos/golden-cookie-caes-adultos-racas-pequenas-krypto" },
+    { id:5,  nome:"Gran Plus Choice Adultos", preco:109.90, de:124.90, cat:"Rações", esp:"Cães", tag:"Premium", emoji:"🐶", cor:"#f2f6f7", desc:"Nutrição completa para cães adultos, com proteínas de alta digestibilidade.", link:"https://www.agromeyer.com.br/caes/racoes/racao-seca/gran-plus-caes-adultos-choice" },
+    { id:6,  nome:"Fanny Premium Raças Pequenas", preco:74.90, de:null, cat:"Rações", esp:"Cães", tag:null, emoji:"🐕", cor:"#f2f6f7", desc:"Alimento premium para cães de raças pequenas, energia na medida certa.", link:"https://www.agromeyer.com.br/caes/racoes/racao-seca/fanny-premium-racas-pequenas" },
+    { id:7,  nome:"Dog Chow Extra Life — Carne, Frango e Arroz", preco:179.90, de:null, cat:"Rações", esp:"Cães", tag:null, emoji:"🌾", cor:"#f2f6f7", desc:"Extra Life para adultos mini e pequenos: imunidade, pelagem e energia todos os dias.", link:"https://www.agromeyer.com.br/caes/racoes/racao-seca/dog-chow-extra-life-caes-adultos-carne-frango-e-arroz-minis-e-pequenos" },
+    { id:8,  nome:"Bomguy Premium Adultos Pequeno Porte", preco:94.90, de:null, cat:"Rações", esp:"Cães", tag:null, emoji:"🥩", cor:"#f2f6f7", desc:"Sabor frango, formulação premium para o dia a dia do seu companheiro.", link:"https://www.agromeyer.com.br/caes/racoes/racao-seca/bomguy-premium-adultos-pequeno-porte-sabor-frango" },
+    { id:9,  nome:"Lata Bomguy Premium Carne 280g", preco:9.90, de:null, cat:"Rações", esp:"Cães", tag:null, emoji:"🥫", cor:"#f2f6f7", desc:"Alimento úmido sabor carne — ideal para hidratar e variar a dieta.", link:"https://www.agromeyer.com.br/caes/racoes/racao-umida/lata-bomguy-premium-sabor-carne-280g" },
+    { id:10, nome:"Numelvi 31,6 mg — Coceira em Cães", preco:509.90, de:null, cat:"Medicamentos", esp:"Cães", tag:"Veterinário", emoji:"💊", cor:"#f2f6f7", desc:"Tratamento para coceira alérgica em cães. Fale com nossa equipe antes de usar.", link:"https://www.agromeyer.com.br/caes/medicamentos/antialergicos/numelvi-31-6-mg-tratamento-para-coceira-em-caes-30-comprimidos" },
+    { id:11, nome:"Zuppy Cat Premium Especial Úmido 170g", preco:12.90, de:null, cat:"Rações", esp:"Gatos", tag:null, emoji:"🐱", cor:"#f2f6f7", desc:"Alimento úmido premium especial para gatos — hidratação e sabor em cada refeição.", link:"https://www.agromeyer.com.br/gatos/racoes/racao-umida/zuppy-cat-premium-especial-alimento-umido-170g" },
+    { id:12, nome:"Leroy Grille de Carne — Castrados", preco:23.90, de:null, cat:"Rações", esp:"Gatos", tag:"Castrados", emoji:"🐈", cor:"#f2f6f7", desc:"Ração seca grille de carne formulada para gatos castrados.", link:"https://www.agromeyer.com.br/gatos/racoes/racao-seca/leroy-grille-de-carne-castrados" },
+    { id:13, nome:"Revolution Plus Gatos 2,6 a 5 kg", preco:111.90, de:null, cat:"Medicamentos", esp:"Gatos", tag:"Veterinário", emoji:"🛡️", cor:"#f2f6f7", desc:"Antipulgas e carrapatos completo para gatos de 2,6 a 5 kg. Consulte a faixa de peso ideal.", link:"https://www.agromeyer.com.br/gatos/medicamentos/antipulgas-e-carrapatos/revolution-plus-para-gatos-de-2-6-a-5kg-0-50ml" },
+    { id:14, nome:"Revolution Plus Gatos 5,1 a 10 kg", preco:119.90, de:null, cat:"Medicamentos", esp:"Gatos", tag:null, emoji:"✨", cor:"#f2f6f7", desc:"Proteção completa para gatos maiores, de 5,1 a 10 kg.", link:"https://www.agromeyer.com.br/gatos/medicamentos/antipulgas-e-carrapatos/revolution-plus-para-gatos-de-5-1-a-10kg-1ml" },
+    { id:15, nome:"Churu Cães de Frango com Vegetais", preco:24.90, de:null, cat:"Petiscos", esp:"Cães", tag:null, emoji:"🥕", cor:"#f2f6f7", desc:"Outra versão do petisco cremoso mais amado — agora com vegetais.", link:"https://www.agromeyer.com.br/caes/petiscos-e-ossinhos/churu-caes-de-frango-com-vegetais" },
   ];
 
   // ---------- Estado ----------
@@ -487,25 +569,16 @@
     $("#semResultados").style.display = lista.length ? "none" : "block";
     $("#gradeProdutos").innerHTML = lista.map(p => `
       <article class="card">
-        <div class="card-img" style="background:${p.cor}">
-          <span>${p.emoji}</span>
-          ${p.tag ? `<span class="tag">${p.tag}</span>` : ""}
-          <span class="esp">${p.esp === "Cães" ? "🐶" : "🐱"} ${p.esp}</span>
-          <span class="categ">${p.cat}</span>
-        </div>
+        <div class="card-img" style="background:${p.cor}"><span>${p.emoji}</span></div>
         <div class="card-body">
           <h3>${p.nome}</h3>
           <p>${p.desc}</p>
-          <div class="preco-linha">
-            <div class="preco">
-              ${p.de ? `<span class="de">${fmt(p.de)}</span>` : ""}
-              <small>A partir de</small><b>${fmt(p.preco)}</b>
-            </div>
-            <div class="acoes">
-              <a class="btn-link" href="${p.link}" target="_blank" rel="noopener" title="Ver na loja oficial">🔗</a>
-              <button class="btn-add" data-add="${p.id}">🛒 Adicionar</button>
-            </div>
+          <div class="preco">
+            ${p.de ? `<span class="de">${fmt(p.de)}</span>` : ""}
+            <b>${fmt(p.preco)}</b>
           </div>
+          <button class="btn-add" data-add="${p.id}">Adicionar ao carrinho</button>
+          <a class="link-oficial" href="${p.link}" target="_blank" rel="noopener">Ver na loja oficial</a>
         </div>
       </article>`).join("");
     $$("[data-add]").forEach(btn => btn.addEventListener("click", () => adicionarAoCarrinho(+btn.dataset.add)));
@@ -527,7 +600,7 @@
   $("#inputBusca").addEventListener("input", (e) => { busca = e.target.value; renderProdutos(); });
   $("#selectOrdem").addEventListener("change", (e) => { ordem = e.target.value; renderProdutos(); });
   $("#btnLimpar").addEventListener("click", () => {
-    busca = ""; $("#inputBusca").value = ""; ordem = "relevancia"; $("#selectOrdem").value = "relevancia";
+    busca = ""; $("#inputBusca").value = ""; document.querySelectorAll(".input-busca-topo").forEach(o => o.value = ""); ordem = "relevancia"; $("#selectOrdem").value = "relevancia";
     definirEspecie("Todos"); definirCategoria("Todas");
   });
 
@@ -630,6 +703,32 @@
 
   $("#btnFlutuante").addEventListener("click", () =>
     window.open(wa("Olá, Agro Meyer! Vim pelo site e quero saber mais sobre os produtos 🐾"), "_blank"));
+
+
+  // ---------- Busca do topo (estilo Cobasi) ----------
+  const inputsTopo = document.querySelectorAll(".input-busca-topo");
+  inputsTopo.forEach(inp => inp.addEventListener("input", () => {
+    busca = inp.value;
+    $("#inputBusca").value = busca;
+    inputsTopo.forEach(o => { if (o !== inp) o.value = busca; });
+    renderProdutos();
+  }));
+  $("#inputBusca").addEventListener("input", (e) => {
+    inputsTopo.forEach(o => o.value = e.target.value);
+  });
+  document.querySelectorAll(".btn-busca-topo").forEach(b => b.addEventListener("click", () => {
+    document.getElementById("produtos").scrollIntoView({ behavior: "smooth" });
+  }));
+
+  // ---------- Menu estilo Cobasi ----------
+  document.querySelectorAll("[data-nav-esp]").forEach(b => b.addEventListener("click", () => {
+    definirEspecie(b.dataset.navEsp);
+    document.getElementById("produtos").scrollIntoView({ behavior: "smooth" });
+  }));
+  document.querySelectorAll("[data-nav-cat]").forEach(b => b.addEventListener("click", () => {
+    definirCategoria(b.dataset.navCat);
+    document.getElementById("produtos").scrollIntoView({ behavior: "smooth" });
+  }));
 
   // ---------- Início ----------
   renderCategorias();
